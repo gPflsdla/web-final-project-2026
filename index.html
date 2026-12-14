@@ -6,6 +6,7 @@
   <meta name="description" content="매일 신는 리본 발레슈즈 쇼핑몰, 리보네">
   <title>Ribonne</title>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -24,9 +25,9 @@
 
     <nav class="gnb">
       <ul>
-        <li><a href="#styling">스타일링</a></li>
-        <li><a href="#size">사이즈 가이드</a></li>
-        <li><a href="contact.html">문의하기</a></li>
+        <li><a href="#styling"><img src="images/menu-styling.png" alt="">스타일링</a></li>
+        <li><a href="#size"><img src="images/menu-size.png" alt="">사이즈 가이드</a></li>
+        <li><a href="contact.html"><img src="images/menu-contact.png" alt="">문의하기</a></li>
       </ul>
     </nav>
   </header>
@@ -43,19 +44,148 @@
 
     <section id="new" class="section">
       <h2 class="hidden">이번 시즌 신상품</h2>
+      <ul class="product-list">
+        <li class="product">
+          <span class="best">BEST ♥</span>
+          <img src="images/product-1.jpg" alt="핑크 새틴 리본을 발목에 감아 묶은 검정 에나멜 플랫">
+          <h3>체리 리본 레이스업 플랫</h3>
+          <p>89,000원</p>
+        </li>
+        <li class="product">
+          <span class="best">BEST ♥</span>
+          <img src="images/product-2.jpg" alt="진주 리본이 달린 핑크 새틴 메리제인 플랫">
+          <h3>펄 리본 메리제인 플랫</h3>
+          <p>79,000원</p>
+        </li>
+        <li class="product">
+          <img src="images/product-3.jpg" alt="핑크 새틴 리본을 끈으로 묶은 핑크 스웨이드 발레 스니커즈">
+          <h3>새틴 리본 발레 스니커즈</h3>
+          <p>92,000원</p>
+        </li>
+        <li class="product">
+          <img src="images/product-4.jpg" alt="발등에 X자 새틴 스트랩과 리본이 달린 핑크 플랫">
+          <h3>크로스 스트랩 리본 플랫</h3>
+          <p>85,000원</p>
+        </li>
+      </ul>
     </section>
 
     <section id="styling" class="section">
-      <div class="title">
+      <div class="title" data-aos="fade-up">
         <h2>스타일링</h2>
         <p>Styling notes</p>
       </div>
+      <ul class="product-list">
+        <li class="product" data-aos="fade-up">
+          <img src="images/styling-1.jpg" alt="카페에서 리본 레이스업 플랫을 신은 코디">
+          <h3>주말 카페 데이트</h3>
+        </li>
+        <li class="product" data-aos="fade-up">
+          <img src="images/styling-4.jpg" alt="흰 원피스에 핑크 새틴 플랫을 신은 코디">
+          <h3>원피스에 한 끗</h3>
+        </li>
+        <li class="product" data-aos="fade-up">
+          <img src="images/styling-3.jpg" alt="비 오는 날 핑크 리본 스니커즈를 신은 코디">
+          <h3>비 오는 날 코디</h3>
+        </li>
+        <li class="product" data-aos="fade-up">
+          <img src="images/styling-5.jpg" alt="교복에 리본 레이스업 플랫을 신은 등굣길 코디">
+          <h3>등굣길 데일리룩</h3>
+        </li>
+        <li class="product" data-aos="fade-up">
+          <img src="images/styling-2.jpg" alt="생일 파티에서 핑크 리본 스니커즈를 신은 코디">
+          <h3>친구 생일 파티</h3>
+        </li>
+        <li class="product" data-aos="fade-up">
+          <img src="images/styling-6.jpg" alt="니삭스에 리본 레이스업 플랫을 신은 코디">
+          <h3>니삭스와 함께</h3>
+        </li>
+        <li class="product" data-aos="fade-up">
+          <img src="images/styling-7.jpg" alt="데님 스커트에 진주 리본 플랫을 신은 코디">
+          <h3>데님과 리본</h3>
+        </li>
+        <li class="product" data-aos="fade-up">
+          <img src="images/styling-8.jpg" alt="바닷가 카페에서 크로스 스트랩 플랫을 신은 코디">
+          <h3>여행 가는 날</h3>
+        </li>
+      </ul>
     </section>
 
     <section id="size" class="section">
-      <div class="title">
+      <div class="title" data-aos="fade-up">
         <h2>사이즈 가이드</h2>
         <p>Find your size</p>
+      </div>
+      <div class="size-box" data-aos="fade-up">
+      <h3>발 길이 재는 방법</h3>
+      <ol class="guide">
+        <li>벽에 뒤꿈치를 붙이고 종이 위에 서 주세요.</li>
+        <li>가장 긴 발가락 끝을 펜으로 표시해 주세요.</li>
+        <li>뒤꿈치부터 표시한 곳까지 길이를 mm로 재 주세요.</li>
+        <li>발은 저녁에 조금 붓기 때문에 오후에 재는 게 정확해요.</li>
+        <li>양발 길이가 다르면 더 긴 쪽을 기준으로 골라 주세요.</li>
+      </ol>
+
+      <h3>사이즈 표</h3>
+      <table class="size-table">
+        <thead>
+          <tr>
+            <th>발 길이 (mm)</th>
+            <th>US</th>
+            <th>EU</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>220</td>
+            <td>5</td>
+            <td>35</td>
+          </tr>
+          <tr>
+            <td>225</td>
+            <td>5.5</td>
+            <td>35.5</td>
+          </tr>
+          <tr>
+            <td>230</td>
+            <td>6</td>
+            <td>36</td>
+          </tr>
+          <tr>
+            <td>235</td>
+            <td>6.5</td>
+            <td>37</td>
+          </tr>
+          <tr>
+            <td>240</td>
+            <td>7</td>
+            <td>37.5</td>
+          </tr>
+          <tr>
+            <td>245</td>
+            <td>7.5</td>
+            <td>38</td>
+          </tr>
+          <tr>
+            <td>250</td>
+            <td>8</td>
+            <td>39</td>
+          </tr>
+          <tr>
+            <td>255</td>
+            <td>8.5</td>
+            <td>39.5</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>이럴 땐 이렇게 골라 주세요</h3>
+      <ul class="tip">
+        <li>여유 있게 신고 싶다면 반 사이즈(5mm) 크게 골라 주세요.</li>
+        <li>발볼이 넓거나 발등이 높다면 반 사이즈 크게 추천해요.</li>
+        <li>두꺼운 니삭스와 신을 예정이라면 반 사이즈 크게 골라 주세요.</li>
+        <li>새틴 소재는 신을수록 조금 늘어나서, 딱 맞게 신고 싶다면 원래 사이즈를 추천해요.</li>
+      </ul>
       </div>
     </section>
   </main>
@@ -66,6 +196,8 @@
     <p>&copy; 2026 Ribonne. All rights reserved.</p>
   </footer>
 
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
   <script src="js/common.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
