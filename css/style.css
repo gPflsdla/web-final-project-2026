@@ -456,3 +456,178 @@ img { display: block; width: 100%; }
     padding: 40px 20px;
   }
 }
+
+/* 인트로 */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #fbeaee;
+  transition: transform 0.8s ease-in 1.6s;
+}
+
+/* 메인 화면과 같은 자리에 세로 띠, 가로 띠, 레이스 */
+.intro-line {
+  position: absolute;
+  top: 0;
+  right: 200px;
+  width: 100px;
+  height: 100%;
+  background: #fffafc;
+}
+
+.intro-band {
+  position: absolute;
+  top: 105px;
+  left: 0;
+  width: 100%;
+  height: 84px;
+  background: #ffffff;
+}
+
+.intro-lace {
+  position: absolute;
+  top: 0;
+  right: 349px;
+  width: 72px;
+  height: 100%;
+  background: url("../images/lace.png") repeat-y center top / 72px auto;
+}
+
+/* 리본은 띠가 만나는 곳에 */
+.ribbon-btn {
+  position: absolute;
+  top: 55px;
+  right: 89px;
+  width: 360px;
+  height: 279px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.ribbon-btn img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.ribbon-btn .f1 {
+  opacity: 1;
+}
+
+.intro-text {
+  position: absolute;
+  top: 320px;
+  right: 440px;
+  color: #b97585;
+  letter-spacing: 2px;
+}
+
+.skip-btn {
+  position: absolute;
+  left: 30px;
+  bottom: 30px;
+  padding: 8px 18px;
+  border: 1px solid #e8b7c2;
+  border-radius: 20px;
+  background: #fff;
+  color: #b97585;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+@keyframes frame {
+  0% { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+@keyframes last-frame {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* 리본을 누르면: 11장을 0.1초씩 차례로 보여줌 */
+.intro.open .ribbon-btn img {
+  animation: frame 0.1s;
+}
+
+.intro.open .ribbon-btn .f1 { animation-delay: 0s; }
+.intro.open .ribbon-btn .f2 { animation-delay: 0.1s; }
+.intro.open .ribbon-btn .f3 { animation-delay: 0.2s; }
+.intro.open .ribbon-btn .f4 { animation-delay: 0.3s; }
+.intro.open .ribbon-btn .f5 { animation-delay: 0.4s; }
+.intro.open .ribbon-btn .f6 { animation-delay: 0.5s; }
+.intro.open .ribbon-btn .f7 { animation-delay: 0.6s; }
+.intro.open .ribbon-btn .f8 { animation-delay: 0.7s; }
+.intro.open .ribbon-btn .f9 { animation-delay: 0.8s; }
+.intro.open .ribbon-btn .f10 { animation-delay: 0.9s; }
+
+.intro.open .f1 {
+  opacity: 0;
+}
+
+.intro.open .ribbon-btn .f11 {
+  animation: last-frame 0.6s 1s forwards;
+}
+
+.intro.open .skip-btn {
+  opacity: 0;
+}
+
+/* 문구는 왼쪽부터 한 글자씩 지워짐 */
+.intro-text span {
+  transition: opacity 0.2s;
+}
+
+.intro.open .intro-text span {
+  opacity: 0;
+}
+
+.intro.open .t2 { transition-delay: 0.06s; }
+.intro.open .t3 { transition-delay: 0.12s; }
+.intro.open .t4 { transition-delay: 0.18s; }
+.intro.open .t5 { transition-delay: 0.24s; }
+.intro.open .t6 { transition-delay: 0.3s; }
+.intro.open .t7 { transition-delay: 0.36s; }
+.intro.open .t8 { transition-delay: 0.42s; }
+.intro.open .t9 { transition-delay: 0.48s; }
+.intro.open .t10 { transition-delay: 0.54s; }
+
+/* 다 풀리면 인트로가 위로 올라가며 사라짐 */
+.intro.open {
+  transform: translateY(-100%);
+}
+
+/* 건너뛰기는 바로 사라짐 */
+.intro.skip {
+  transform: translateY(-100%);
+  transition: transform 0.6s ease-in;
+}
+
+/* 모바일 인트로: 띠는 숨기고 리본을 가운데로 */
+@media screen and (max-width: 767px) {
+  .intro-line,
+  .intro-band,
+  .intro-lace {
+    display: none;
+  }
+
+  .ribbon-btn {
+    top: 30%;
+    right: 50%;
+    width: 300px;
+    height: 233px;
+    margin-right: -150px;
+  }
+
+  .intro-text {
+    top: 65%;
+    right: 0;
+    width: 100%;
+    text-align: center;
+  }
+}
