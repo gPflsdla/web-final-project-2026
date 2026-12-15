@@ -785,3 +785,75 @@ img { display: block; width: 100%; }
     text-align: center;
   }
 }
+
+/* 태블릿: 오른쪽 칸을 줄여서 겹치지 않게 (인트로도 같은 위치로) */
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+  .ribbon-line,
+  .intro-line {
+    right: 150px;
+    width: 80px;
+  }
+
+  .header {
+    padding-right: 240px;
+  }
+
+  .gnb {
+    width: 240px;
+  }
+
+  .gnb ul {
+    margin-left: 90px;
+    font-size: 17px;
+  }
+
+  .gnb a img {
+    width: 50px;
+  }
+
+  .theme-btn {
+    top: 78px;
+    right: 110px;
+    width: 160px;
+  }
+
+  .lace,
+  .intro-lace {
+    right: 279px;
+    width: 60px;
+    background-size: 60px auto;
+  }
+
+  .deco {
+    left: 16px;
+    width: 90px;
+  }
+
+  .hero-band {
+    padding-right: 240px;
+  }
+
+  .btn {
+    margin-right: 240px;
+  }
+
+  .section {
+    padding-right: 280px;
+  }
+
+  .footer {
+    padding-right: 240px;
+  }
+
+  .ribbon-btn {
+    top: 72px;
+    right: 56px;
+    width: 300px;
+    height: 233px;
+  }
+
+  .intro-text {
+    top: 300px;
+    right: 360px;
+  }
+}
