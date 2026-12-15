@@ -704,19 +704,6 @@ img { display: block; width: 100%; }
   letter-spacing: 2px;
 }
 
-.skip-btn {
-  position: absolute;
-  left: 30px;
-  bottom: 30px;
-  padding: 8px 18px;
-  border: 1px solid #e8b7c2;
-  border-radius: 20px;
-  background: #fff;
-  color: #b97585;
-  font-family: inherit;
-  cursor: pointer;
-}
-
 @keyframes frame {
   0% { opacity: 1; }
   100% { opacity: 1; }
@@ -751,10 +738,6 @@ img { display: block; width: 100%; }
   animation: last-frame 0.6s 1s forwards;
 }
 
-.intro.open .skip-btn {
-  opacity: 0;
-}
-
 /* 문구는 왼쪽부터 한 글자씩 지워짐 */
 .intro-text span {
   transition: opacity 0.2s;
@@ -777,12 +760,6 @@ img { display: block; width: 100%; }
 /* 다 풀리면 인트로가 위로 올라가며 사라짐 */
 .intro.open {
   transform: translateY(-100%);
-}
-
-/* 건너뛰기는 바로 사라짐 */
-.intro.skip {
-  transform: translateY(-100%);
-  transition: transform 0.6s ease-in;
 }
 
 /* 모바일 인트로: 띠는 숨기고 리본을 가운데로 */
