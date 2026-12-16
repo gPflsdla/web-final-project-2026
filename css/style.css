@@ -6,6 +6,10 @@
   --band: #fdf0f4;
   --line: #fff3f6;
   --point: #dc8fa3;
+
+  /* 푸터 색상 */
+  --footer-bg: #4a4346;
+  --footer-text: #ead9de;
 }
 
 body.dark-mode {
@@ -16,6 +20,10 @@ body.dark-mode {
   --band: #3d3337;
   --line: #332c2f;
   --point: #c97a8f;
+
+  /* 다크모드 푸터 색상 */
+  --footer-bg: #59464e;
+  --footer-text: #f8edf1;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -503,8 +511,8 @@ img { display: block; width: 100%; }
   position: relative;
   z-index: 3;
   padding: 40px 300px 40px 40px;
-  background: #4a4346;
-  color: #ead9de;
+  background: var(--footer-bg);
+  color: var(--footer-text);
   font-size: 14px;
   line-height: 1.8;
   text-align: center;
