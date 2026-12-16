@@ -91,7 +91,7 @@ fittingBtn.addEventListener('click', function () {
 
   if (ok) {
     modalTitle.textContent = '피팅 예약이 접수되었어요';
-    modalText.textContent = fDay.value + '요일 방문 일정을 문자로 안내해 드릴게요.';
+    modalText.textContent = '선택하신 요일에 맞춰 방문 일정을 문자로 안내해 드릴게요.';
     modal.classList.add('open');
   }
 });
