@@ -64,3 +64,45 @@
 | ③ 모달 | 문의하기 | 검사를 통과하면 성공 모달을 열고, [확인]을 누르면 닫으면서 입력칸을 비운다 |
 | ④ 폼 에러 확인 | 문의하기 | 양식마다 필수 입력 3개. 이메일 형식, 연락처 숫자 11자리를 검사하고, 입력칸 아래에 에러 문구를 표시한다 |
 | ⑤ 라이브러리 | 메인 | AOS로 스크롤 등장 효과 |
+
+---
+
+# 코드 설명
+
+## 문항 1. JavaScript: 다크모드 토글 흐름
+
+**한 줄 요약:** 달 리본 버튼을 누르면 `<body>`에 `dark-mode` 클래스가 붙고, 클래스가 붙으면 CSS 변수 값이 어두운 색으로 바뀐다.
+
+**관련 파일:** `js/common.js`, `css/style.css`, `index.html` · `contact.html`의 헤더
+
+1. **누를 버튼을 찾는다.** `common.js`에서 `document.querySelector('.theme-btn')`로 헤더의 달 리본 버튼을 찾아 `themeBtn` 변수에 담는다. 버튼 안의 안내 글자 `<span class="theme-text">`도 `themeText` 변수에 담는다.
+2. **클릭 이벤트를 연결한다.** `themeBtn.addEventListener('click', function () { ... })`로 버튼을 클릭하면 함수가 실행되게 연결한다. `common.js`는 두 페이지에 모두 연결되어 있어서 메인과 문의하기에서 똑같이 동작한다.
+3. **클래스를 붙였다 뗀다.** 함수 안의 `document.body.classList.toggle('dark-mode')`가 `<body>`에 `dark-mode` 클래스가 없으면 추가하고, 있으면 제거한다. 그래서 버튼 하나로 켜기와 끄기를 모두 할 수 있다.
+4. **안내 글자를 바꾼다.** `if (document.body.classList.contains('dark-mode'))`로 지금 클래스가 붙어 있는지 확인한다. 붙어 있으면 `themeText.textContent`를 '라이트모드'로, 없으면 '다크모드'로 바꾼다. 글자는 항상 "누르면 바뀔 모드"를 알려 준다.
+5. **CSS에서 색이 바뀐다.** `style.css` 맨 위 `:root`에 사이트 색을 변수로 정해 두었다 (`--bg: #ffffff`, `--text: #3b3437`, `--band`, `--line`, `--point` 등). 배경과 글자는 `background: var(--bg)`, `color: var(--text)`처럼 이 변수를 가져다 쓴다. 바로 아래 `body.dark-mode` 선택자는 같은 이름의 변수에 어두운 값(`--bg: #2b2628`, `--text: #eee6e8` 등)을 다시 넣는다. 그래서 `<body>`에 `dark-mode`가 붙는 순간, 변수를 쓰는 모든 요소의 색이 한꺼번에 바뀐다. 요소마다 다크모드 규칙을 따로 쓰지 않고 변수 값만 바꾸면 된다.
+
+다크모드 상태는 어디에도 저장하지 않는다. 그래서 새로고침하거나 다른 페이지로 이동하면 라이트모드로 돌아온다.
+
+## 문항 2. HTML + CSS: 반응형 영역 설명 (모바일 헤더와 햄버거 메뉴)
+
+**한 줄 요약:** 화면 너비가 767px 이하가 되면 오른쪽 세로 메뉴가 사라지고, ☰ 버튼을 누르면 펼쳐지는 메뉴로 바뀐다.
+
+**관련 파일:** `css/style.css`의 `@media screen and (max-width: 767px)`, `js/common.js`
+
+1. **바뀌는 태그와 클래스:** `<header class="header">` 안의 로고(`.logo`), 달 리본 버튼(`.theme-btn`), 햄버거 버튼(`.menu-btn`), 메뉴(`<nav class="gnb">`)와 목록(`.gnb ul`, `.gnb li`)이 바뀐다. 장식인 세로 띠(`.ribbon-line`), 레이스(`.lace`), 왼쪽 장식(`.deco`)도 함께 바뀐다.
+2. **미디어쿼리 조건:** `@media screen and (max-width: 767px)`이다. 화면 너비가 767px 이하, 즉 휴대폰 크기일 때만 안쪽 규칙이 적용된다.
+3. **바뀌는 CSS 속성:**
+
+   | 클래스 | PC | 767px 이하 |
+   |---|---|---|
+   | `.menu-btn` | `display: none` (숨김) | `display: block` (보임) |
+   | `.gnb` | `position: absolute`, 오른쪽 `width: 300px` 칸 | `position: static`, `display: none`, `width: 100%` |
+   | `.gnb.open` | - | `display: block` |
+   | `.gnb ul` | `position: sticky`, `margin: 250px 0 0 120px`, 아이콘이 위에 있는 세로 메뉴 | `position: static`, `margin: 12px 0 0`, 아이콘 숨김 |
+   | `.header` | `padding-right: 300px`, 로고만 가운데 | `position: sticky; top: 0`, `display: flex; flex-wrap: wrap; justify-content: space-between` |
+   | `.theme-btn` | `position: absolute`, `width: 200px` (리본 띠 교차점) | `position: static`, `width: 56px` (헤더 오른쪽) |
+   | `.logo` | `width: 184px`, 가운데 | `width: 100px`, 왼쪽 |
+   | `.ribbon-line`, `.lace`, `.deco` | 보임 | `display: none` |
+
+4. **화면에서 일어나는 변화:** PC에서는 오른쪽에 세로 리본 띠가 있고, 메뉴가 그 옆에 세로로 놓여 스크롤을 따라오다 멈춘다. 767px 이하가 되면 좁은 화면에 띠와 장식을 둘 자리가 없어서 숨긴다. 헤더는 화면 맨 위에 붙는 한 줄짜리 바로 바뀌고, 왼쪽에 작은 로고, 오른쪽에 작은 달 리본과 ☰ 버튼이 나란히 놓인다.
+5. **☰ 버튼을 누르면:** 메뉴는 처음에 숨겨져 있다. `common.js`의 `menuBtn.addEventListener('click', ...)` 안에서 `gnb.classList.toggle('open')`이 `.gnb`에 `open` 클래스를 붙였다 뗀다. CSS의 `.gnb.open { display: block; }`이 클래스가 붙었을 때만 메뉴를 보여 준다. `.gnb`가 `width: 100%`라서 로고와 버튼 줄 아래에 한 줄을 다 차지하며 펼쳐지고, 메뉴 항목은 위아래로 쌓여 칸마다 밑줄로 구분된다. JS는 클래스만 바꾸고, 보이고 숨기는 일은 CSS가 맡는다는 점이 다크모드와 같다.
