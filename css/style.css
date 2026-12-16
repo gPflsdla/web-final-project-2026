@@ -270,7 +270,7 @@ img { display: block; width: 100%; }
 
 #styling .product-list {
   grid-template-columns: repeat(4, 1fr);
-  row-gap: 40px;
+  gap: 40px 24px;
 }
 
 /* 사이즈 가이드 */
@@ -561,8 +561,7 @@ img { display: block; width: 100%; }
   .gnb {
     position: static;
     display: none;
-    flex-basis: 100%;
-    width: auto;
+    width: 100%;
     height: auto;
   }
 
@@ -623,6 +622,11 @@ img { display: block; width: 100%; }
   #new .product-list {
     grid-template-columns: repeat(2, 1fr);
     gap: 24px 16px;
+  }
+
+  #styling .product-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px 16px;
   }
 
   .page {
